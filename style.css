@@ -1,0 +1,273 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #F5F0E6;
+    color: #004C63;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Header and navigation */
+
+header {
+    background-color: #004C63;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+}
+
+.logo {
+    width: 130px;
+}
+
+nav a {
+    color: #F5F0E6;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 30px;
+}
+
+nav a:hover {
+    color: #F8D359;
+}
+
+/* Animated background */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    color: #F5F0E6;
+    background-color: #004C63;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        rgba(0, 30, 40, 0.65),
+        rgba(0, 30, 40, 0.65)
+    ), url("downtownharborpromenade.jpg");
+    background-size: cover;
+    background-position: center bottom;
+    transform-origin: center bottom;
+    animation: backgroundMotion 15s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes backgroundMotion {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.2);
+    }
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    color: #F8D359;
+}
+
+.hero p {
+    font-size: 22px;
+    margin: 15px 0 25px;
+}
+
+/* Button */
+
+.button {
+    background-color: #F8D359;
+    color: #004C63;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background-color: #F5F0E6;
+}
+
+/* Home page sections */
+
+.intro, .featured {
+    text-align: center;
+    padding: 50px 8%;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.featured img {
+    width: 100%;
+    max-width: 900px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Gallery page */
+
+.gallery-title {
+    background-color: #004C63;
+    color: #F5F0E6;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.gallery-title h1 {
+    color: #F8D359;
+    font-family: Georgia, serif;
+    font-size: 48px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 40px 5%;
+}
+
+.gallery figure {
+    background-color: #004C63;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gallery img, .gallery video {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery img {
+    cursor: pointer;
+    transition: transform 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+.gallery video {
+    object-fit: contain;
+}
+
+figcaption {
+    color: #F5F0E6;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background-color: #004C63;
+    color: #F5F0E6;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .logo {
+        width: 90px;
+    }
+
+    nav a {
+        font-size: 16px;
+        margin-left: 15px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+
+    .gallery img {
+        transition: none;
+    }
+}
+/* Featured gallery video */
+
+.gallery figure:last-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 900px;
+    justify-self: center;
+}
+
+.gallery video {
+    width: 100%;
+    height: 600px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .gallery video {
+        height: 400px;
+    }
+}
+/* Our Mission */
+
+.mission {
+    background-color: #004C63;
+    color: #F5F0E6;
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.mission h2 {
+    color: #F8D359;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.mission p {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+.featured img[src="docksidemerch.png"] {
+    height: auto;
+    object-fit: contain;
+}
